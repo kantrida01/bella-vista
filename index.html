@@ -657,6 +657,36 @@
     }
 
   </style>
+
+
+  <style>
+    /* NAV-AKTIV-V2 – robuste Markierung oben im Menü */
+    .links a,
+    .links a:first-child {
+      position: relative !important;
+      color: rgba(255,255,255,.92) !important;
+      border-bottom: 2px solid transparent !important;
+      text-decoration: none !important;
+      padding-bottom: 8px !important;
+      transition: color .2s ease, border-color .2s ease, opacity .2s ease !important;
+    }
+
+    .links a.active,
+    .links a.nav-current,
+    .links a[aria-current="page"] {
+      color: var(--gold) !important;
+      border-bottom-color: var(--gold) !important;
+      opacity: 1 !important;
+    }
+
+    @media (max-width: 760px) {
+      .links a,
+      .links a:first-child {
+        padding-bottom: 4px !important;
+      }
+    }
+  </style>
+
 </head>
 
 <body>
@@ -1000,5 +1030,98 @@
     updateActiveNav();
 
   </script>
+
+
+  <script>
+    /* NAV-AKTIV-V2 – funktioniert beim Antippen UND beim Scrollen */
+    (function () {
+      const links = Array.from(document.querySelectorAll('.links a[href^="#"]'));
+      const sections = links
+        .map(link => document.getElementById(link.getAttribute('href').slice(1)))
+        .filter(Boolean);
+
+      if (!links.length || !sections.length) return;
+
+      function setActive(id) {
+        links.forEach(link => {
+          const linkId = link.getAttribute('href').slice(1);
+          const isActive = linkId === id;
+
+          link.classList.toggle('active', isActive);
+          link.classList.toggle('nav-current', isActive);
+
+          if (isActive) {
+            link.setAttribute('aria-current', 'page');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      function getCurrentSectionId() {
+        const marker = window.scrollY + window.innerHeight * 0.34;
+        let currentId = sections[0].id;
+
+        sections.forEach(section => {
+          if (section.offsetTop <= marker) {
+            currentId = section.id;
+          }
+        });
+
+        return currentId;
+      }
+
+      function updateFromScroll() {
+        setActive(getCurrentSectionId());
+      }
+
+      links.forEach(link => {
+        link.addEventListener('click', function (event) {
+          const id = this.getAttribute('href').slice(1);
+          const target = document.getElementById(id);
+
+          if (!target) return;
+
+          event.preventDefault();
+          setActive(id);
+
+          const offset = window.innerWidth <= 760 ? 130 : 80;
+          const top = target.getBoundingClientRect().top + window.scrollY - offset;
+
+          window.scrollTo({
+            top: Math.max(0, top),
+            behavior: 'smooth'
+          });
+
+          history.replaceState(null, '', '#' + id);
+        });
+      });
+
+      let ticking = false;
+      window.addEventListener('scroll', function () {
+        if (!ticking) {
+          window.requestAnimationFrame(function () {
+            updateFromScroll();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }, { passive: true });
+
+      window.addEventListener('resize', updateFromScroll);
+      window.addEventListener('hashchange', function () {
+        const id = location.hash.replace('#', '');
+        if (document.getElementById(id)) setActive(id);
+      });
+
+      const startId = location.hash.replace('#', '');
+      if (document.getElementById(startId)) {
+        setActive(startId);
+      } else {
+        updateFromScroll();
+      }
+    })();
+  </script>
+
 </body>
 </html>
