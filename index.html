@@ -611,6 +611,51 @@
       .lightbox-prev { left: 6px; }
       .lightbox-next { right: 6px; }
     }
+
+
+    /* AKTIVE NAVIGATION: zeigt an, welcher Bereich gerade geöffnet ist */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    #wohnung,
+    #ausstattung,
+    #lage-umgebung,
+    #kontakt {
+      scroll-margin-top: 105px;
+    }
+
+    .links a {
+      position: relative;
+      padding-bottom: 8px;
+      border-bottom: 1px solid transparent;
+      transition: color .25s ease, border-color .25s ease, opacity .25s ease;
+    }
+
+    .links a:first-child {
+      color: white;
+      border-bottom-color: transparent;
+    }
+
+    .links a.active {
+      color: var(--gold) !important;
+      border-bottom-color: var(--gold) !important;
+      opacity: 1;
+    }
+
+    @media (max-width: 760px) {
+      #wohnung,
+      #ausstattung,
+      #lage-umgebung,
+      #kontakt {
+        scroll-margin-top: 145px;
+      }
+
+      .links a {
+        padding-bottom: 3px;
+      }
+    }
+
   </style>
 </head>
 
@@ -624,7 +669,7 @@
       </div>
 
       <div class="links">
-        <a href="#wohnung">Die Wohnung</a>
+        <a href="#wohnung" class="active">Die Wohnung</a>
         <a href="#ausstattung">Ausstattung</a>
         <a href="#lage-umgebung">Lage &amp; Umgebung</a>
         <a href="#kontakt">Kontakt</a>
@@ -911,6 +956,49 @@
       if (endX - startX > 50) show(current - 1);
       if (startX - endX > 50) show(current + 1);
     }, { passive: true });
+
+
+    /* Aktiver Menüpunkt beim Scrollen und Antippen */
+    const navLinks = Array.from(document.querySelectorAll('.links a'));
+    const navSections = navLinks
+      .map(link => {
+        const id = link.getAttribute('href').replace('#', '');
+        return document.getElementById(id);
+      })
+      .filter(Boolean);
+
+    function setActiveNav(id) {
+      navLinks.forEach(link => {
+        const linkId = link.getAttribute('href').replace('#', '');
+        link.classList.toggle('active', linkId === id);
+      });
+    }
+
+    function updateActiveNav() {
+      let currentId = navSections[0] ? navSections[0].id : null;
+      const triggerLine = window.innerHeight * 0.38;
+
+      navSections.forEach(section => {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= triggerLine) {
+          currentId = section.id;
+        }
+      });
+
+      if (currentId) setActiveNav(currentId);
+    }
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        const id = link.getAttribute('href').replace('#', '');
+        setActiveNav(id);
+      });
+    });
+
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    window.addEventListener('resize', updateActiveNav);
+    updateActiveNav();
+
   </script>
 </body>
 </html>
