@@ -498,40 +498,7 @@ h3 {
   transform: translateY(-70px);
 }
 
-/* MOBILE: keep desktop-like composition */
-@media (max-width: 700px) {
-  body {
-    min-width: 1000px;
-  }
-
-  .hero,
-  header,
-  main,
-  section,
-  .container,
-  .content,
-  .luxury-facts,
-  .room-gallery {
-    max-width: none;
-  }
-
-  .hero {
-    min-height: 72vh;
-  }
-
-  .hero-content {
-    transform: translateY(-70px);
-  }
-
-  .luxury-facts,
-  .room-gallery {
-    grid-template-columns: repeat(2, 1fr) !important;
-  }
-
-  .bad-gallery img {
-    grid-column: 1 / -1 !important;
-  }
-}
+/* MOBILE desktop-Zwang entfernt: keine 1000px Mindestbreite mehr */
 
 /* Airbnb-Bildergalerie nur unter DIE WOHNUNG */
 .airbnb-gallery {
@@ -1041,14 +1008,43 @@ h3 {
 </style>
 
 <style>
-/* =========================================================
-   BELLA VISTA – FINALE HANDY-OPTIMIERUNG
-   Eingefügt am Ende des Head-Bereichs, damit alte Handy-Regeln
-   zuverlässig überschrieben werden.
-   ========================================================= */
+/* BELLA VISTA – HANDY-FIX FINAL 03.07.2026
+   Wichtig: entfernt seitliches Schieben auf Smartphones. */
+html,
+body {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow-x: hidden !important;
+}
 
-/* Keine künstliche Desktop-Breite auf dem Handy */
+img,
+iframe,
+section,
+header,
+footer,
+main,
+.hero,
+.gallery,
+.room-gallery,
+.luxury-facts,
+.bv-amenities,
+.bv-amenities-grid,
+.contact,
+.contact-inner {
+  max-width: 100% !important;
+}
+
+img,
+iframe {
+  box-sizing: border-box !important;
+}
+
 @media (max-width: 760px) {
+  * {
+    box-sizing: border-box !important;
+  }
+
   html,
   body {
     width: 100% !important;
@@ -1061,82 +1057,14 @@ h3 {
     padding-bottom: 82px !important;
   }
 
-  img,
-  iframe,
-  section,
-  header,
-  main,
-  .section,
-  .bv-amenities,
-  .contact,
-  .luxury-facts,
-  .gallery,
-  .room-gallery {
-    max-width: 100% !important;
-  }
-}
-
-/* Hero / Startbild auf Handy */
-@media (max-width: 760px) {
   .hero {
     min-height: 62vh !important;
     background-size: cover !important;
     background-position: center center !important;
-    background-repeat: no-repeat !important;
-  }
-
-  .hero > .nav {
-    position: absolute !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 14px !important;
-    height: auto !important;
-    padding: 18px 6vw !important;
-    color: white !important;
-  }
-
-  .hero > .nav .logo-circle {
-    width: 58px !important;
-    height: 58px !important;
-    font-size: 28px !important;
-    margin-bottom: 6px !important;
-  }
-
-  .hero > .nav .logo {
-    font-size: 12px !important;
-    letter-spacing: 2px !important;
-  }
-
-  .hero > .nav .logo small {
-    font-size: 8px !important;
-    letter-spacing: 3px !important;
-  }
-
-  .hero > .nav .links {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    justify-content: flex-start !important;
-    gap: 8px 12px !important;
-    font-size: 10px !important;
-    letter-spacing: 1px !important;
-    line-height: 1.4 !important;
-  }
-
-  .hero > .nav .links a {
-    color: white !important;
-    white-space: nowrap !important;
-    padding-bottom: 3px !important;
-    text-decoration: none !important;
-  }
-
-  .hero > .nav .links a:first-child {
-    color: var(--gold) !important;
-    border-bottom: 1px solid var(--gold) !important;
   }
 
   .hero-content {
-    padding: 185px 6vw 55px !important;
+    padding: 185px 6vw 52px !important;
     transform: none !important;
     max-width: 100% !important;
   }
@@ -1144,6 +1072,7 @@ h3 {
   .kicker {
     font-size: 12px !important;
     letter-spacing: 4px !important;
+    line-height: 1.4 !important;
     margin-bottom: 14px !important;
   }
 
@@ -1151,16 +1080,63 @@ h3 {
     width: 70px !important;
     margin-bottom: 0 !important;
   }
-}
 
-/* Fakten unter dem Startbild */
-@media (max-width: 760px) {
+  header.hero > .nav {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    padding: 16px 6vw !important;
+  }
+
+  header.hero .logo-circle {
+    width: 58px !important;
+    height: 58px !important;
+    font-size: 28px !important;
+    margin-bottom: 6px !important;
+  }
+
+  header.hero .logo {
+    font-size: 12px !important;
+    letter-spacing: 2px !important;
+  }
+
+  header.hero .logo small {
+    font-size: 8px !important;
+    letter-spacing: 3px !important;
+  }
+
+  header.hero .links {
+    width: 100% !important;
+    max-width: 100% !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 8px 12px !important;
+    font-size: 10px !important;
+    letter-spacing: 1px !important;
+    line-height: 1.35 !important;
+  }
+
+  header.hero .links a {
+    white-space: normal !important;
+    padding-bottom: 3px !important;
+  }
+
   .luxury-facts {
+    width: 100% !important;
     grid-template-columns: 1fr 1fr !important;
   }
 
   .luxury-fact {
-    padding: 22px 12px !important;
+    padding: 21px 10px !important;
   }
 
   .luxury-fact span {
@@ -1168,22 +1144,14 @@ h3 {
   }
 
   .luxury-fact small {
-    font-size: 11px !important;
-    line-height: 1.25 !important;
+    font-size: 10.5px !important;
+    line-height: 1.35 !important;
   }
-}
 
-@media (max-width: 430px) {
-  .luxury-facts {
-    grid-template-columns: 1fr !important;
-  }
-}
-
-/* Abstände und Schriftgrößen auf Handy */
-@media (max-width: 760px) {
   .section,
   .bv-amenities {
-    padding: 48px 6vw !important;
+    width: 100% !important;
+    padding: 46px 6vw !important;
   }
 
   .section h2,
@@ -1191,14 +1159,13 @@ h3 {
   #wohnung h2,
   #lage\&umgebung h2 {
     font-size: 24px !important;
-    line-height: 1.2 !important;
     margin-bottom: 18px !important;
   }
 
   h3 {
-    margin: 32px 0 14px !important;
+    margin: 30px 0 14px !important;
     font-size: 13px !important;
-    letter-spacing: 1.5px !important;
+    letter-spacing: 1.4px !important;
   }
 
   .section p,
@@ -1206,15 +1173,15 @@ h3 {
     font-size: 16px !important;
     line-height: 1.65 !important;
   }
-}
 
-/* Bildergalerien: Handy einspaltig, groß und ruhig */
-@media (max-width: 760px) {
   .gallery,
-  .room-gallery {
+  .room-gallery,
+  .bv-amenities-grid,
+  .contact-inner {
+    display: grid !important;
     grid-template-columns: 1fr !important;
     gap: 14px !important;
-    margin-top: 18px !important;
+    width: 100% !important;
   }
 
   .gallery img,
@@ -1224,29 +1191,21 @@ h3 {
   .bad-gallery img:first-child,
   .bad-gallery img:nth-child(2) {
     width: 100% !important;
+    max-width: 100% !important;
     height: auto !important;
-    min-height: 0 !important;
     aspect-ratio: 16 / 10 !important;
     object-fit: cover !important;
-    grid-column: auto !important;
     border-radius: 12px !important;
-  }
-
-  .gallery img:hover,
-  .room-gallery img:hover {
+    grid-column: auto !important;
     transform: none !important;
-    filter: none !important;
   }
-}
 
-/* Ausstattung: Handy sauber einspaltig */
-@media (max-width: 760px) {
-  .bv-amenities-grid {
-    grid-template-columns: 1fr !important;
-    gap: 14px !important;
+  .gallery img:hover {
+    transform: none !important;
   }
 
   .bv-amenity-card {
+    width: 100% !important;
     padding: 17px 16px !important;
     border-radius: 14px !important;
   }
@@ -1254,22 +1213,13 @@ h3 {
   .bv-amenity-list li {
     font-size: 14.5px !important;
   }
-}
 
-/* Kontaktbereich und Karte */
-@media (max-width: 760px) {
   .contact {
-    padding: 52px 6vw 92px !important;
-  }
-
-  .contact-inner {
-    grid-template-columns: 1fr !important;
-    gap: 22px !important;
+    padding: 50px 6vw 92px !important;
   }
 
   .contact h2 {
     font-size: 30px !important;
-    line-height: 1.15 !important;
   }
 
   .contact p {
@@ -1277,31 +1227,28 @@ h3 {
   }
 
   iframe {
+    width: 100% !important;
     height: 300px !important;
     border-radius: 12px !important;
   }
-}
 
-/* Sticky Kontaktleiste auf Handy nicht zu groß */
-@media (max-width: 760px) {
   .sticky-contact {
     left: 10px !important;
     right: 10px !important;
     bottom: 10px !important;
     transform: none !important;
+    width: auto !important;
+    max-width: none !important;
     justify-content: center !important;
   }
 
   .sticky-contact a {
-    flex: 1 !important;
+    flex: 1 1 0 !important;
     text-align: center !important;
     padding: 11px 8px !important;
     font-size: 13px !important;
   }
-}
 
-/* Lightbox auf Handy besser bedienbar, ohne das normale Menü zu beeinflussen */
-@media (max-width: 760px) {
   .lightbox img {
     max-width: 94% !important;
     max-height: 78% !important;
@@ -1319,6 +1266,12 @@ h3 {
 
   .lightbox .next {
     right: 8px !important;
+  }
+}
+
+@media (max-width: 430px) {
+  .luxury-facts {
+    grid-template-columns: 1fr !important;
   }
 }
 </style>
@@ -1580,6 +1533,7 @@ h3 {
 <div class="lightbox" id="lightbox"><span>×</span><img id="lightbox-img"/><div class="nav prev">‹</div><div class="nav next">›</div></div><script>
 let images = Array.from(document.querySelectorAll('.gallery img')).map(img=>img.src);
 let current = 0;
+let startX = 0;
 
 function openImg(src){
   current = images.indexOf(src);
@@ -1611,8 +1565,6 @@ document.querySelector('.next').onclick = function(e){
 document.getElementById('lightbox').onclick = function(){
   this.style.display='none';
 };
-
-let startX = 0;
 
 document.getElementById('lightbox').addEventListener('touchstart', e=>{
   startX = e.changedTouches[0].clientX;
