@@ -1,1579 +1,916 @@
 <!DOCTYPE html>
-
 <html lang="de">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title> BELLA VISTA</title>
-<style>
-:root {
-  --navy:#0e2035;
-  --navy2:#071321;
-  --gold:#c9a25c;
-  --cream:#f7f1e8;
-  --soft:#fbf8f2;
-  --text:#20252a;
-  --muted:#69707a;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background: var(--soft);
-  color: var(--text);
-}
-
-.hero {
-  min-height: 72vh;
-  position: relative;
-  background-image:
-    linear-gradient(90deg, rgba(16,22,28,.72) 0%, rgba(16,22,28,.38) 45%, rgba(16,22,28,.08) 100%),
-    url("images/hero.jpg?v=2");
-  background-size: cover;
-  background-position: left center;
-  overflow: hidden;
-}
-
-.nav {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 96px;
-  display: grid;
-  grid-template-columns: 260px 1fr auto;
-  align-items: center;
-  gap: 28px;
-  padding: 24px 7vw;
-  z-index: 5;
-  color: white;
-}
-
-.logo {
-  color: var(--gold);
-  letter-spacing: 3px;
-  text-transform: uppercase;
-}
-
-.logo-circle {
-  width: 76px;
-  height: 76px;
-  border: 1.5px solid var(--gold);
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-family: Georgia, serif;
-  font-size: 36px;
-  margin-bottom: 8px;
-}
-
-.logo small {
-  display: block;
-  font-size: 10px;
-  letter-spacing: 4px;
-  opacity: .85;
-}
-
-.links {
-  display: flex;
-  gap: 34px;
-  justify-content: center;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 1.8px;
-  text-transform: uppercase;
-}
-
-.links a {
-  color: white;
-  text-decoration: none;
-  opacity: .92;
-}
-
-.links a:first-child {
-  color: var(--gold);
-  border-bottom: 1px solid var(--gold);
-  padding-bottom: 10px;
-}
-
-.nav-cta {
-  color: var(--gold);
-  border: 1px solid var(--gold);
-  padding: 14px 24px;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 3;
-  max-width: 660px;
-  padding: 210px 7vw 90px;
-  color: white;
-}
-
-.kicker {
-  color: #f2d6a1;
-  letter-spacing: 8px;
-  text-transform: uppercase;
-  font-size: 14px;
-  font-weight: 800;
-  margin-bottom: 22px;
-}
-
-.hero h1 {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(48px, 6vw, 82px);
-  line-height: .95;
-  font-weight: 500;
-  margin: 0 0 30px;
-  text-shadow: 0 16px 40px rgba(0,0,0,.35);
-}
-
-.gold-line {
-  width: 90px;
-  height: 2px;
-  background: var(--gold);
-  margin: 0 0 28px;
-}
-
-.hero p {
-  font-size: 17px;
-  line-height: 1.7;
-  color: rgba(255,255,255,.86);
-  margin: 0 0 26px;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 18px;
-  padding: 17px 28px;
-  background: var(--gold);
-  color: white;
-  text-decoration: none;
-  font-weight: 800;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
-  box-shadow: 0 18px 40px rgba(0,0,0,.18);
-}
-
-.features-top {
-  background: linear-gradient(180deg, #fff, var(--cream));
-  padding: 42px 7vw;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  text-align: center;
-}
-
-.feature-box {
-  padding: 10px 32px;
-  border-right: 1px solid rgba(201,162,92,.35);
-}
-
-.feature-box:last-child {
-  border-right: 0;
-}
-
-.icon {
-  color: var(--gold);
-  font-size: 38px;
-  margin-bottom: 16px;
-}
-
-.feature-box h3 {
-  margin: 0 0 12px;
-  font-size: 14px;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
-}
-
-.feature-box p {
-  margin: 0;
-  color: var(--muted);
-  line-height: 1.6;
-}
-
-.quote {
-  background: radial-gradient(circle at center, #17304e 0%, var(--navy2) 70%);
-  color: var(--gold);
-  padding: 46px 7vw;
-  text-align: center;
-  font-family: Georgia, serif;
-  font-size: clamp(23px, 2.8vw, 34px);
-  font-style: italic;
-}
-
-.section {
-  padding: 76px 7vw;
-  max-width: 1280px;
-  margin: auto;
-}
-
-.section h2 { font-size: 26px;
-  font-family: Georgia, serif;
-  font-size: clamp(34px, 4vw, 54px);
-  font-weight: 500;
-  margin: 0 0 18px;
-  color: var(--navy);
-}
-
-#lage\&umgebung h2 {
-  font-size: 24px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  margin-bottom: 25px;
-}
-.section p {
-  font-size: 18px;
-  line-height: 1.8;
-  color: var(--muted);
-  max-width: 820px;
-}
-
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 18px;
-  margin-top: 34px;
-}
-
-.gallery img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  box-shadow: 0 20px 45px rgba(15,32,53,.12);
-}
-
-.contact {
-  background: var(--navy2);
-  color: white;
-  padding: 70px 7vw;
-}
-
-.contact-inner {
-  max-width: 1180px;
-  margin: auto;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 44px;
-  align-items: center;
-}
-
-.contact h2 { font-size: 26px;
-  font-family: Georgia, serif;
-  font-size: 44px;
-  font-weight: 500;
-  margin: 0 0 16px;
-}
-
-.contact p {
-  color: rgba(255,255,255,.78);
-  line-height: 1.8;
-}
-
-.contact a {
-  color: white;
-}
-
-@media (max-width: 950px) {
-  .nav {
-    grid-template-columns: 1fr auto;
-    height: auto;
-  }
-
-  .links {
-    display: none;
-  }
-
-  .hero-content {
-    padding-top: 190px;
-  }
-
-  .features-top {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .feature-box:nth-child(2) {
-    border-right: 0;
-  }
-
-  .contact-inner {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 560px) {
-  .features-top {
-    grid-template-columns: 1fr;
-  }
-
-  .feature-box {
-    border-right: 0;
-    border-bottom: 1px solid rgba(201,162,92,.35);
-  }
-
-  .nav-cta {
-    display: none;
-  }
-}
-
-#wohnung h2 {
-  font-size: 24px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  margin-bottom: 25px;
-}
-
-.gallery img {
-  transition: transform 0.4s ease;
-}
-.gallery img:hover {
-  transform: scale(1.08);
-}
-
-.lightbox {
-  position: fixed;
-  top:0; left:0;
-  width:100%; height:100%;
-  background: rgba(0,0,0,0.9);
-  display:none;
-  align-items:center;
-  justify-content:center;
-  z-index:999;
-}
-.lightbox img {
-  max-width:90%;
-  max-height:90%;
-}
-.lightbox span {
-  position:absolute;
-  top:20px;
-  right:30px;
-  color:white;
-  font-size:30px;
-  cursor:pointer;
-}
-
-.lightbox .nav {
-  position:absolute;
-  top:50%;
-  transform:translateY(-50%);
-  font-size:40px;
-  color:white;
-  cursor:pointer;
-  user-select:none;
-  padding:10px;
-}
-.lightbox .prev { left:20px; }
-.lightbox .next { right:20px; }
-
-.room-headings {
-  max-width: 1100px;
-  margin: 35px auto 0;
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 12px;
-}
-.room-headings div {
-  background: #f6f3ee;
-  border-radius: 12px;
-  padding: 14px 10px;
-  text-align: center;
-  font-size: 16px;
-  font-weight: 600;
-  color: #333;
-}
-@media (max-width: 800px) {
-  .room-headings {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-/* make banner less tall */
-.banner {
-  padding: 50px 20px !important;
-}
-
-.room-gallery { display:grid; grid-template-columns: repeat(2, 1fr); gap:10px; }
-.room-gallery img {
-  width:100%;
-  border-radius:8px;
-}
-h3 {
-  margin-top:20px;
-}
-
-/* headings like banner */
-h3 {
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin: 25px 0 10px 0;
-}
-
-/* hero style for all room galleries */
-.room-gallery { display:grid; grid-template-columns: repeat(2, 1fr); gap:10px; }
-
-.room-gallery img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  border-radius:8px;
-}
-
-/* first image like top hero (full width) */
-.room-gallery img:first-child {
-  grid-column: 1 / -1;
-  height: 400px;
-  object-fit: cover;
-}
-
-/* BAD: beide Bilder wie das erste quer darstellen und sauber abschneiden */
-.bad-gallery img {
-  grid-column: 1 / -1;
-  width: 100%;
-  height: 300px;
-  object-fit: cover;
-  object-position: center 60%;
-}
-
-/* warm + glow only for BAD images */
-.bad-gallery img {
-  grid-column: 1 / -1;
-  width: 100%;
-  height: 300px;
-  object-fit: cover;
-  object-position: center 60%;
-}
-
-/* BAD exact match: both images same width and same height */
-.bad-gallery img:first-child,
-.bad-gallery img:nth-child(2) {
-  height: 300px;
-  object-fit: cover;
-  object-position: center 70%;
-}
-
-.bad-gallery img {
-  grid-column: 1 / -1;
-  width: 100%;
-  height: 300px;
-  object-fit: cover;
-  object-position: center 60%;
-}
-
-.bad-gallery img {
-  height: 300px !important;
-}
-
-.room-gallery img {
-  height: 300px;
-}
-
-/* fine-tune subtitle position */
-.hero p {
-  margin-top: -24px;
-}
-
-/* move gold line slightly up */
-.hero hr, .hero .line, .hero .divider {
-  margin-top: -17px;
-}
-
-/* move hero text block higher over lamp */
-.hero-content {
-  transform: translateY(-45px);
-}
-
-.hero-content {
-  transform: translateY(-70px);
-}
-
-/* MOBILE desktop-Zwang entfernt: keine 1000px Mindestbreite mehr */
-
-/* Airbnb-Bildergalerie nur unter DIE WOHNUNG */
-.airbnb-gallery {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  grid-template-rows: 230px 230px;
-  gap: 8px;
-  border-radius: 18px;
-  overflow: hidden;
-  margin-top: 22px;
-  background: rgba(0,0,0,.08);
-}
-
-.airbnb-gallery img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  cursor: pointer;
-}
-
-.airbnb-gallery .airbnb-main {
-  grid-row: 1 / span 2;
-}
-
-@media (max-width: 760px) {
-  .airbnb-gallery {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 260px 140px 140px;
-  }
-
-  .airbnb-gallery .airbnb-main {
-    grid-column: 1 / span 2;
-    grid-row: 1;
-  }
-}
-
-</style>
-<style>
-.hero{
-  background-size: 110% auto !important; /* etwas weniger Zoom */
-  background-position: left center !important;
-}
-
-/* Airbnb-Bildergalerie nur unter DIE WOHNUNG */
-.airbnb-gallery {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  grid-template-rows: 230px 230px;
-  gap: 8px;
-  border-radius: 18px;
-  overflow: hidden;
-  margin-top: 22px;
-  background: rgba(0,0,0,.08);
-}
-
-.airbnb-gallery img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  cursor: pointer;
-}
-
-.airbnb-gallery .airbnb-main {
-  grid-row: 1 / span 2;
-}
-
-@media (max-width: 760px) {
-  .airbnb-gallery {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 260px 140px 140px;
-  }
-
-  .airbnb-gallery .airbnb-main {
-    grid-column: 1 / span 2;
-    grid-row: 1;
-  }
-}
-
-</style>
-<style>
-.hero {
-  background-repeat: no-repeat !important;
-}
-@media (max-width: 768px) {
-  .hero {
-    background-repeat: no-repeat !important;
-  }
-}
-
-/* Airbnb-Bildergalerie nur unter DIE WOHNUNG */
-.airbnb-gallery {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  grid-template-rows: 230px 230px;
-  gap: 8px;
-  border-radius: 18px;
-  overflow: hidden;
-  margin-top: 22px;
-  background: rgba(0,0,0,.08);
-}
-
-.airbnb-gallery img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  cursor: pointer;
-}
-
-.airbnb-gallery .airbnb-main {
-  grid-row: 1 / span 2;
-}
-
-@media (max-width: 760px) {
-  .airbnb-gallery {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 260px 140px 140px;
-  }
-
-  .airbnb-gallery .airbnb-main {
-    grid-column: 1 / span 2;
-    grid-row: 1;
-  }
-}
-
-</style>
-<style>
-/* Luxus-Details: Animationen, Sticky Kontakt, Key Facts */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(22px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.hero-content,
-.feature-box,
-.section,
-.contact-inner,
-.luxury-fact,
-.emotion-section {
-  animation: fadeUp .9s ease both;
-}
-
-.hero-content { animation-delay: .1s; }
-.luxury-fact:nth-child(2) { animation-delay: .08s; }
-.luxury-fact:nth-child(3) { animation-delay: .14s; }
-.luxury-fact:nth-child(4) { animation-delay: .20s; }
-
-.btn,
-.nav-cta {
-  transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
-}
-
-.btn:hover,
-.nav-cta:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 18px 42px rgba(201,162,92,.32);
-}
-
-.gallery img {
-  transition: transform .35s ease, filter .35s ease;
-}
-
-.gallery img:hover {
-  transform: scale(1.025);
-  filter: brightness(1.04);
-}
-
-.luxury-facts {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  background: linear-gradient(180deg, #fff8ed, #f4eadb);
-  border-top: 1px solid rgba(201,162,92,.35);
-  border-bottom: 1px solid rgba(201,162,92,.35);
-}
-
-.luxury-fact {
-  padding: 28px 22px;
-  text-align: center;
-  border-right: 1px solid rgba(201,162,92,.28);
-}
-
-.luxury-fact:last-child {
-  border-right: 0;
-}
-
-.luxury-fact span {
-  display: block;
-  color: #0e2035;
-  font-family: Georgia, serif;
-  font-size: 24px;
-  margin-bottom: 7px;
-}
-
-.luxury-fact small {
-  display: block;
-  color: #756a5d;
-  font-size: 13px;
-  letter-spacing: .7px;
-  text-transform: uppercase;
-}
-
-.emotion-section {
-  background: #0b1624;
-  color: #c9a25c;
-  text-align: center;
-  padding: 34px 7vw;
-  font-family: Georgia, serif;
-  font-size: clamp(22px, 2.4vw, 34px);
-  font-style: italic;
-}
-
-.emotion-section p {
-  margin: 0;
-}
-
-.whatsapp-btn {
-  margin-left: 10px;
-  background: #1f7a4d !important;
-}
-
-.sticky-contact {
-  position: fixed;
-  left: 50%;
-  bottom: 16px;
-  transform: translateX(-50%);
-  z-index: 9999;
-  display: flex;
-  gap: 10px;
-  background: rgba(10,15,20,.78);
-  backdrop-filter: blur(14px);
-  padding: 10px;
-  border: 1px solid rgba(201,162,92,.35);
-  box-shadow: 0 20px 55px rgba(0,0,0,.28);
-}
-
-.sticky-contact a {
-  color: white;
-  background: rgba(201,162,92,.95);
-  padding: 12px 16px;
-  text-decoration: none;
-  font-weight: 800;
-  font-size: 14px;
-  white-space: nowrap;
-}
-
-@media (max-width: 900px) {
-  .luxury-facts {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .luxury-fact:nth-child(2) {
-    border-right: 0;
-  }
-
-  .sticky-contact {
-    left: 10px;
-    right: 10px;
-    bottom: 10px;
-    transform: none;
-    justify-content: center;
-  }
-
-  .sticky-contact a {
-    flex: 1;
-    text-align: center;
-    padding: 11px 8px;
-    font-size: 13px;
-  }
-
-  body {
-    padding-bottom: 72px;
-  }
-}
-
-@media (max-width: 520px) {
-  .luxury-facts {
-    grid-template-columns: 1fr;
-  }
-
-  .luxury-fact {
-    border-right: 0;
-    border-bottom: 1px solid rgba(201,162,92,.28);
-  }
-
-  .whatsapp-btn {
-    margin-left: 0;
-    margin-top: 10px;
-  }
-}
-
-/* Airbnb-Bildergalerie nur unter DIE WOHNUNG */
-.airbnb-gallery {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  grid-template-rows: 230px 230px;
-  gap: 8px;
-  border-radius: 18px;
-  overflow: hidden;
-  margin-top: 22px;
-  background: rgba(0,0,0,.08);
-}
-
-.airbnb-gallery img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  cursor: pointer;
-}
-
-.airbnb-gallery .airbnb-main {
-  grid-row: 1 / span 2;
-}
-
-@media (max-width: 760px) {
-  .airbnb-gallery {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 260px 140px 140px;
-  }
-
-  .airbnb-gallery .airbnb-main {
-    grid-column: 1 / span 2;
-    grid-row: 1;
-  }
-}
-
-</style>
-<style>
-/* BELLA VISTA – kompakte Ausstattung */
-.bv-amenities {
-  padding: 54px 7vw 66px;
-  max-width: 1280px;
-  margin: auto;
-}
-
-.bv-amenities h2 {
-  font-family: Georgia, serif;
-  font-size: 24px;
-  font-weight: 600;
-  letter-spacing: .5px;
-  margin: 0 0 14px;
-  color: var(--navy, #0e2035);
-}
-
-.bv-amenities-lead {
-  margin: 0 0 26px;
-  max-width: 760px;
-  font-size: 17px;
-  line-height: 1.7;
-  color: var(--muted, #69707a);
-}
-
-.bv-amenities-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.bv-amenity-card {
-  background: linear-gradient(180deg, #fffdfa 0%, #f7f1e8 100%);
-  border: 1px solid rgba(201,162,92,.30);
-  border-radius: 16px;
-  padding: 18px 18px 16px;
-  box-shadow: 0 14px 28px rgba(15,32,53,.07);
-}
-
-.bv-amenity-title {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  margin-bottom: 12px;
-}
-
-.bv-amenity-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  flex: 0 0 36px;
-  background: rgba(201,162,92,.14);
-  color: var(--gold, #c9a25c);
-}
-
-.bv-amenity-icon svg {
-  width: 19px;
-  height: 19px;
-  stroke: currentColor;
-}
-
-.bv-amenity-title h3 {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.25;
-  font-weight: 800;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
-  color: var(--navy, #0e2035);
-}
-
-.bv-amenity-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 7px;
-}
-
-.bv-amenity-list li {
-  position: relative;
-  padding-left: 20px;
-  font-size: 14.5px;
-  line-height: 1.45;
-  color: #48515b;
-}
-
-.bv-amenity-list li::before {
-  content: "✓";
-  position: absolute;
-  left: 0;
-  top: 0;
-  color: var(--gold, #c9a25c);
-  font-weight: 800;
-}
-
-@media (max-width: 980px) {
-  .bv-amenities-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 620px) {
-  .bv-amenities {
-    padding: 44px 7vw 52px;
-  }
-  .bv-amenities-grid {
-    grid-template-columns: 1fr;
-  }
-}
-</style>
-<style>
-/* HANDY-MENÜ FIX:
-   Die Navigation wird auf kleinen Bildschirmen nicht mehr ausgeblendet. */
-@media (max-width: 950px) {
-  .nav {
-    grid-template-columns: 220px 1fr !important;
-    align-items: start !important;
-    gap: 18px !important;
-    padding: 22px 7vw !important;
-  }
-
-  .links {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    justify-content: flex-end !important;
-    align-items: center !important;
-    gap: 10px 18px !important;
-    font-size: 11px !important;
-    line-height: 1.4 !important;
-    letter-spacing: 1.2px !important;
-  }
-
-  .links a {
-    color: white !important;
-    opacity: .96 !important;
-    white-space: nowrap !important;
-    padding-bottom: 5px !important;
-  }
-
-  .links a:first-child {
-    color: var(--gold) !important;
-    border-bottom: 1px solid var(--gold) !important;
-  }
-}
-
-@media (max-width: 560px) {
-  .nav {
-    grid-template-columns: 190px 1fr !important;
-    padding: 18px 5vw !important;
-    gap: 12px !important;
-  }
-
-  .logo-circle {
-    width: 62px !important;
-    height: 62px !important;
-    font-size: 29px !important;
-  }
-
-  .logo {
-    font-size: 12px !important;
-  }
-
-  .logo small {
-    font-size: 8px !important;
-    letter-spacing: 3px !important;
-  }
-
-  .links {
-    justify-content: flex-end !important;
-    gap: 8px 12px !important;
-    font-size: 10px !important;
-    letter-spacing: 1px !important;
-  }
-}
-</style>
-
-<style>
-/* BELLA VISTA – HANDY-FIX FINAL 03.07.2026
-   Wichtig: entfernt seitliches Schieben auf Smartphones. */
-html,
-body {
-  width: 100% !important;
-  max-width: 100% !important;
-  min-width: 0 !important;
-  overflow-x: hidden !important;
-}
-
-img,
-iframe,
-section,
-header,
-footer,
-main,
-.hero,
-.gallery,
-.room-gallery,
-.luxury-facts,
-.bv-amenities,
-.bv-amenities-grid,
-.contact,
-.contact-inner {
-  max-width: 100% !important;
-}
-
-img,
-iframe {
-  box-sizing: border-box !important;
-}
-
-@media (max-width: 760px) {
-  * {
-    box-sizing: border-box !important;
-  }
-
-  html,
-  body {
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    overflow-x: hidden !important;
-  }
-
-  body {
-    padding-bottom: 82px !important;
-  }
-
-  .hero {
-    min-height: 62vh !important;
-    background-size: cover !important;
-    background-position: center center !important;
-  }
-
-  .hero-content {
-    padding: 185px 6vw 52px !important;
-    transform: none !important;
-    max-width: 100% !important;
-  }
-
-  .kicker {
-    font-size: 12px !important;
-    letter-spacing: 4px !important;
-    line-height: 1.4 !important;
-    margin-bottom: 14px !important;
-  }
-
-  .gold-line {
-    width: 70px !important;
-    margin-bottom: 0 !important;
-  }
-
-  header.hero > .nav {
-    position: absolute !important;
-    top: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    width: 100% !important;
-    height: auto !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 12px !important;
-    padding: 16px 6vw !important;
-  }
-
-  header.hero .logo-circle {
-    width: 58px !important;
-    height: 58px !important;
-    font-size: 28px !important;
-    margin-bottom: 6px !important;
-  }
-
-  header.hero .logo {
-    font-size: 12px !important;
-    letter-spacing: 2px !important;
-  }
-
-  header.hero .logo small {
-    font-size: 8px !important;
-    letter-spacing: 3px !important;
-  }
-
-  header.hero .links {
-    width: 100% !important;
-    max-width: 100% !important;
-    display: flex !important;
-    flex-wrap: wrap !important;
-    justify-content: flex-start !important;
-    align-items: center !important;
-    gap: 8px 12px !important;
-    font-size: 10px !important;
-    letter-spacing: 1px !important;
-    line-height: 1.35 !important;
-  }
-
-  header.hero .links a {
-    white-space: normal !important;
-    padding-bottom: 3px !important;
-  }
-
-  .luxury-facts {
-    width: 100% !important;
-    grid-template-columns: 1fr 1fr !important;
-  }
-
-  .luxury-fact {
-    padding: 21px 10px !important;
-  }
-
-  .luxury-fact span {
-    font-size: 21px !important;
-  }
-
-  .luxury-fact small {
-    font-size: 10.5px !important;
-    line-height: 1.35 !important;
-  }
-
-  .section,
-  .bv-amenities {
-    width: 100% !important;
-    padding: 46px 6vw !important;
-  }
-
-  .section h2,
-  .bv-amenities h2,
-  #wohnung h2,
-  #lage\&umgebung h2 {
-    font-size: 24px !important;
-    margin-bottom: 18px !important;
-  }
-
-  h3 {
-    margin: 30px 0 14px !important;
-    font-size: 13px !important;
-    letter-spacing: 1.4px !important;
-  }
-
-  .section p,
-  .bv-amenities-lead {
-    font-size: 16px !important;
-    line-height: 1.65 !important;
-  }
-
-  .gallery,
-  .room-gallery,
-  .bv-amenities-grid,
-  .contact-inner {
-    display: grid !important;
-    grid-template-columns: 1fr !important;
-    gap: 14px !important;
-    width: 100% !important;
-  }
-
-  .gallery img,
-  .room-gallery img,
-  .room-gallery img:first-child,
-  .bad-gallery img,
-  .bad-gallery img:first-child,
-  .bad-gallery img:nth-child(2) {
-    width: 100% !important;
-    max-width: 100% !important;
-    height: auto !important;
-    aspect-ratio: 16 / 10 !important;
-    object-fit: cover !important;
-    border-radius: 12px !important;
-    grid-column: auto !important;
-    transform: none !important;
-  }
-
-  .gallery img:hover {
-    transform: none !important;
-  }
-
-  .bv-amenity-card {
-    width: 100% !important;
-    padding: 17px 16px !important;
-    border-radius: 14px !important;
-  }
-
-  .bv-amenity-list li {
-    font-size: 14.5px !important;
-  }
-
-  .contact {
-    padding: 50px 6vw 92px !important;
-  }
-
-  .contact h2 {
-    font-size: 30px !important;
-  }
-
-  .contact p {
-    font-size: 15.5px !important;
-  }
-
-  iframe {
-    width: 100% !important;
-    height: 300px !important;
-    border-radius: 12px !important;
-  }
-
-  .sticky-contact {
-    left: 10px !important;
-    right: 10px !important;
-    bottom: 10px !important;
-    transform: none !important;
-    width: auto !important;
-    max-width: none !important;
-    justify-content: center !important;
-  }
-
-  .sticky-contact a {
-    flex: 1 1 0 !important;
-    text-align: center !important;
-    padding: 11px 8px !important;
-    font-size: 13px !important;
-  }
-
-  .lightbox img {
-    max-width: 94% !important;
-    max-height: 78% !important;
-  }
-
-  .lightbox span {
-    top: 14px !important;
-    right: 18px !important;
-    font-size: 34px !important;
-  }
-
-  .lightbox .prev {
-    left: 8px !important;
-  }
-
-  .lightbox .next {
-    right: 8px !important;
-  }
-}
-
-@media (max-width: 430px) {
-  .luxury-facts {
-    grid-template-columns: 1fr !important;
-  }
-}
-</style>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BELLA VISTA</title>
+
+  <style>
+    :root {
+      --navy: #0e2035;
+      --navy2: #071321;
+      --gold: #c9a25c;
+      --cream: #f7f1e8;
+      --soft: #fbf8f2;
+      --text: #20252a;
+      --muted: #69707a;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--soft);
+      color: var(--text);
+    }
+
+    img,
+    iframe {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      min-height: 72vh;
+      overflow: hidden;
+      background-image:
+        linear-gradient(90deg, rgba(16,22,28,.72) 0%, rgba(16,22,28,.38) 45%, rgba(16,22,28,.08) 100%),
+        url("images/hero.jpg?v=3");
+      background-size: cover;
+      background-position: left center;
+      background-repeat: no-repeat;
+    }
+
+    .nav {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 5;
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 28px;
+      padding: 24px 7vw;
+      color: white;
+    }
+
+    .logo {
+      flex: 0 0 auto;
+      color: var(--gold);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .logo-circle {
+      width: 76px;
+      height: 76px;
+      border: 1.5px solid var(--gold);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: Georgia, serif;
+      font-size: 36px;
+      margin-bottom: 8px;
+    }
+
+    .logo small {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 4px;
+      opacity: .85;
+      margin-top: 2px;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 16px 34px;
+      min-width: 0;
+      padding-top: 18px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    .links a {
+      color: white;
+      text-decoration: none;
+      opacity: .94;
+    }
+
+    .links a:first-child {
+      color: var(--gold);
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 8px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 660px;
+      padding: 205px 7vw 90px;
+      color: white;
+    }
+
+    .kicker {
+      color: #f2d6a1;
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+
+    .gold-line {
+      width: 90px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    /* KEY FACTS */
+    .luxury-facts {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      width: 100%;
+      background: linear-gradient(180deg, #fff8ed, #f4eadb);
+      border-top: 1px solid rgba(201,162,92,.35);
+      border-bottom: 1px solid rgba(201,162,92,.35);
+    }
+
+    .luxury-fact {
+      min-width: 0;
+      padding: 28px 18px;
+      text-align: center;
+      border-right: 1px solid rgba(201,162,92,.28);
+    }
+
+    .luxury-fact:last-child {
+      border-right: 0;
+    }
+
+    .luxury-fact span {
+      display: block;
+      color: var(--navy);
+      font-family: Georgia, serif;
+      font-size: 24px;
+      margin-bottom: 7px;
+    }
+
+    .luxury-fact small {
+      display: block;
+      color: #756a5d;
+      font-size: 13px;
+      letter-spacing: .7px;
+      line-height: 1.35;
+      text-transform: uppercase;
+    }
+
+    /* CONTENT */
+    .section,
+    .bv-amenities {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 76px 7vw;
+    }
+
+    .section h2,
+    .bv-amenities h2 {
+      font-family: Georgia, serif;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: .5px;
+      margin: 0 0 25px;
+      color: var(--navy);
+    }
+
+    .section p,
+    .bv-amenities-lead {
+      max-width: 900px;
+      margin: 0 0 26px;
+      font-size: 18px;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    h3 {
+      margin: 40px 0 20px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      line-height: 1.35;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    .gallery img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 20px 45px rgba(15,32,53,.12);
+      cursor: pointer;
+      transition: transform .35s ease, filter .35s ease;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.025);
+      filter: brightness(1.04);
+    }
+
+    /* AUSSTATTUNG */
+    .bv-amenities {
+      padding-top: 54px;
+      padding-bottom: 66px;
+    }
+
+    .bv-amenities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      width: 100%;
+    }
+
+    .bv-amenity-card {
+      min-width: 0;
+      background: linear-gradient(180deg, #fffdfa 0%, #f7f1e8 100%);
+      border: 1px solid rgba(201,162,92,.30);
+      border-radius: 16px;
+      padding: 18px 18px 16px;
+      box-shadow: 0 14px 28px rgba(15,32,53,.07);
+    }
+
+    .bv-amenity-title {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 12px;
+      min-width: 0;
+    }
+
+    .bv-amenity-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex: 0 0 36px;
+      background: rgba(201,162,92,.14);
+      color: var(--gold);
+    }
+
+    .bv-amenity-icon svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+    }
+
+    .bv-amenity-title h3 {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.25;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      color: var(--navy);
+    }
+
+    .bv-amenity-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 7px;
+    }
+
+    .bv-amenity-list li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 14.5px;
+      line-height: 1.45;
+      color: #48515b;
+      overflow-wrap: anywhere;
+    }
+
+    .bv-amenity-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .map-wrap {
+      width: 100%;
+      margin-top: 28px;
+    }
+
+    .map-wrap iframe {
+      width: 100%;
+      height: 400px;
+      border: 0;
+      border-radius: 12px;
+    }
+
+    /* CONTACT */
+    .contact {
+      width: 100%;
+      background: var(--navy2);
+      color: white;
+      padding: 70px 7vw;
+    }
+
+    .contact-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .contact h2 {
+      font-family: Georgia, serif;
+      font-size: 44px;
+      font-weight: 500;
+      margin: 0 0 16px;
+    }
+
+    .contact p {
+      color: rgba(255,255,255,.78);
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+
+    .contact a {
+      color: white;
+    }
+
+    /* LIGHTBOX */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 88vh;
+      object-fit: contain;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: white;
+      font-size: 34px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .lightbox-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      color: white;
+      font-size: 44px;
+      cursor: pointer;
+      user-select: none;
+      padding: 12px;
+      line-height: 1;
+    }
+
+    .lightbox-prev { left: 18px; }
+    .lightbox-next { right: 18px; }
+
+    /* TABLET */
+    @media (max-width: 980px) {
+      .luxury-facts,
+      .bv-amenities-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .luxury-fact:nth-child(2) {
+        border-right: 0;
+      }
+
+      .contact-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* HANDY: KEIN SEITLICHES SCHIEBEN */
+    @media (max-width: 760px) {
+      html,
+      body {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        overflow-x: hidden !important;
+      }
+
+      body > * {
+        max-width: 100vw !important;
+      }
+
+      .hero {
+        min-height: 64vh;
+        background-position: center center;
+      }
+
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 12px;
+        padding: 16px 6vw;
+      }
+
+      .logo-circle {
+        width: 58px;
+        height: 58px;
+        font-size: 28px;
+        margin-bottom: 6px;
+      }
+
+      .logo {
+        font-size: 12px;
+        letter-spacing: 2px;
+      }
+
+      .logo small {
+        font-size: 8px;
+        letter-spacing: 3px;
+      }
+
+      .links {
+        width: 100%;
+        padding-top: 0;
+        justify-content: flex-start;
+        gap: 8px 12px;
+        font-size: 10px;
+        letter-spacing: 1px;
+        line-height: 1.35;
+      }
+
+      .links a {
+        white-space: normal;
+        padding-bottom: 3px;
+      }
+
+      .hero-content {
+        max-width: 100%;
+        padding: 188px 6vw 52px;
+      }
+
+      .kicker {
+        font-size: 12px;
+        letter-spacing: 4px;
+        line-height: 1.45;
+        margin-bottom: 14px;
+      }
+
+      .gold-line {
+        width: 70px;
+      }
+
+      .luxury-facts,
+      .gallery,
+      .bv-amenities-grid,
+      .contact-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .luxury-fact {
+        border-right: 0;
+        border-bottom: 1px solid rgba(201,162,92,.28);
+        padding: 21px 10px;
+      }
+
+      .luxury-fact:last-child {
+        border-bottom: 0;
+      }
+
+      .luxury-fact span {
+        font-size: 21px;
+      }
+
+      .luxury-fact small {
+        font-size: 10.5px;
+      }
+
+      .section,
+      .bv-amenities {
+        padding: 46px 6vw;
+      }
+
+      .section h2,
+      .bv-amenities h2 {
+        font-size: 24px;
+        margin-bottom: 18px;
+      }
+
+      .section p,
+      .bv-amenities-lead {
+        font-size: 16px;
+        line-height: 1.65;
+      }
+
+      h3 {
+        margin: 30px 0 14px;
+        font-size: 13px;
+        letter-spacing: 1.4px;
+      }
+
+      .gallery {
+        gap: 14px;
+        margin-top: 16px;
+      }
+
+      .gallery img {
+        aspect-ratio: 16 / 10;
+        border-radius: 12px;
+      }
+
+      .gallery img:hover {
+        transform: none;
+        filter: none;
+      }
+
+      .bv-amenity-card {
+        padding: 17px 16px;
+        border-radius: 14px;
+      }
+
+      .map-wrap iframe {
+        height: 300px;
+      }
+
+      .contact {
+        padding: 52px 6vw 70px;
+      }
+
+      .contact h2 {
+        font-size: 30px;
+      }
+
+      .contact p {
+        font-size: 15.5px;
+      }
+
+      .lightbox img {
+        max-width: 94vw;
+        max-height: 78vh;
+      }
+
+      .lightbox-close {
+        top: 14px;
+        right: 18px;
+        font-size: 34px;
+      }
+
+      .lightbox-prev { left: 6px; }
+      .lightbox-next { right: 6px; }
+    }
+  </style>
 </head>
+
 <body>
-<header class="hero" id="start">
-<nav class="nav">
-<div class="logo">
-<div class="logo-circle">BV</div>
-<div>BELLA VISTA</div>
-<small>Ferienwohnung</small>
-</div>
-<div class="links">
-<a href="#wohnung">Die Wohnung</a>
-<a href="#ausstattung">Ausstattung</a>
-<a href="#lage&umgebung">Lage & Umgebung</a>
-<a href="#kontakt">Kontakt</a>
-</div>
-</nav>
-<div class="hero-content">
-<div class="kicker">Wohnen mit Meerblick.</div>
-<div class="gold-line"></div>
-</div>
-</header>
-<section class="luxury-facts">
-<div class="luxury-fact"><span>76 m²</span><small>Wohnfläche</small></div>
-<div class="luxury-fact"><span>180°</span><small>PANORAMA</small></div>
-<div class="luxury-fact"><span>100 m</span><small>ZUM STRAND</small></div>
-<div class="luxury-fact"><span>50%</span><small>EINFÜHRUNGSPREIS *</small></div>
-</section>
-<section class="section" id="wohnung">
-  <div style="max-width:1100; margin:0 auto;">
+  <header class="hero" id="start">
+    <nav class="nav" aria-label="Hauptnavigation">
+      <div class="logo">
+        <div class="logo-circle">BV</div>
+        <div>BELLA VISTA</div>
+        <small>Ferienwohnung</small>
+      </div>
+
+      <div class="links">
+        <a href="#wohnung">Die Wohnung</a>
+        <a href="#ausstattung">Ausstattung</a>
+        <a href="#lage-umgebung">Lage &amp; Umgebung</a>
+        <a href="#kontakt">Kontakt</a>
+      </div>
+    </nav>
+
+    <div class="hero-content">
+      <div class="kicker">Wohnen mit Meerblick.</div>
+      <div class="gold-line"></div>
+    </div>
+  </header>
+
+  <section class="luxury-facts" aria-label="Kurzinfos">
+    <div class="luxury-fact"><span>76 m²</span><small>Wohnfläche</small></div>
+    <div class="luxury-fact"><span>180°</span><small>Panorama</small></div>
+    <div class="luxury-fact"><span>100 m</span><small>zum Strand</small></div>
+    <div class="luxury-fact"><span>50%</span><small>Einführungspreis *</small></div>
+  </section>
+
+  <section class="section" id="wohnung">
     <h2>DIE WOHNUNG</h2>
 
-    <!-- Wohnzimmer -->
-    <h3 style="margin:40px 0 20px;">Wohnzimmer</h3>
+    <h3>Wohnzimmer</h3>
     <div class="gallery">
       <img src="images/wohnzimmer1.jpg" alt="Wohnzimmer 1">
       <img src="images/wohnzimmer2.jpg" alt="Wohnzimmer 2">
       <img src="images/wohnzimmer3.jpg" alt="Wohnzimmer 3">
     </div>
 
-    <!-- Schlafzimmer -->
-    <h3 style="margin:40px 0 20px;">Schlafzimmer</h3>
+    <h3>Schlafzimmer</h3>
     <div class="gallery">
       <img src="images/schlafzimmer1.jpg" alt="Schlafzimmer 1">
       <img src="images/schlafzimmer2.jpg" alt="Schlafzimmer 2">
       <img src="images/schlafzimmer3.jpg" alt="Schlafzimmer 3">
     </div>
 
-    <!-- Kinderzimmer -->
-    <h3 style="margin:40px 0 20px;">Kinderzimmer</h3>
+    <h3>Kinderzimmer</h3>
     <div class="gallery">
       <img src="images/kinderzimmer1.jpg" alt="Kinderzimmer 1">
       <img src="images/kinderzimmer2.jpg" alt="Kinderzimmer 2">
       <img src="images/kinderzimmer3.jpg" alt="Kinderzimmer 3">
     </div>
 
-    <!-- Küche -->
-    <h3 style="margin:40px 0 20px;">Küche</h3>
+    <h3>Küche</h3>
     <div class="gallery">
       <img src="images/kueche1.jpg" alt="Küche 1">
       <img src="images/kueche2.jpg" alt="Küche 2">
       <img src="images/kueche3.jpg" alt="Küche 3">
     </div>
 
-    <!-- Bad -->
-    <h3 style="margin:40px 0 20px;">Bad</h3>
+    <h3>Bad</h3>
     <div class="gallery">
       <img src="images/bad1.jpg" alt="Bad 1">
       <img src="images/bad2.jpg" alt="Bad 2">
       <img src="images/bad3.jpg" alt="Bad 3">
     </div>
 
-    <!-- Terrasse -->
-    <h3 style="margin:40px 0 20px;">Terrasse</h3>
+    <h3>Terrasse</h3>
     <div class="gallery">
       <img src="images/terrasse1.jpg" alt="Terrasse 1">
       <img src="images/terrasse2.jpg" alt="Terrasse 2">
       <img src="images/terrasse3.jpg" alt="Terrasse 3">
     </div>
+  </section>
 
-</div>
-</section>
-<section class="bv-amenities" id="ausstattung">
-  <h2>AUSSTATTUNG</h2>
-  <p class="bv-amenities-lead">Kompakt zusammengefasst: die wichtigsten Ausstattungsdetails der Wohnung.</p>
+  <section class="bv-amenities" id="ausstattung">
+    <h2>AUSSTATTUNG</h2>
+    <p class="bv-amenities-lead">Kompakt zusammengefasst: die wichtigsten Ausstattungsdetails der Wohnung.</p>
 
-  <div class="bv-amenities-grid">
-
-    <div class="bv-amenity-card">
-      <div class="bv-amenity-title">
-        <span class="bv-amenity-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 6h16"/><path d="M6 6v13h12V6"/><path d="M9 10h6"/><path d="M9 14h6"/>
-          </svg>
-        </span>
-        <h3>Küche</h3>
+    <div class="bv-amenities-grid">
+      <div class="bv-amenity-card">
+        <div class="bv-amenity-title">
+          <span class="bv-amenity-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 6h16"/><path d="M6 6v13h12V6"/><path d="M9 10h6"/><path d="M9 14h6"/>
+            </svg>
+          </span>
+          <h3>Küche</h3>
+        </div>
+        <ul class="bv-amenity-list">
+          <li>Esstisch</li>
+          <li>Herdplatte, Backofen</li>
+          <li>Spülmaschine, Kühlschrank, Spüle</li>
+          <li>Kaffeemaschine, Toaster, Wasserkocher</li>
+          <li>Küchenutensilien</li>
+        </ul>
       </div>
-      <ul class="bv-amenity-list">
-        <li>Esstisch</li>
-        <li>Herdplatte, Backofen</li>
-        <li>Spülmaschine, Kühlschrank, Spüle</li>
-        <li>Kaffeemaschine, Toaster, Wasserkocher</li>
-        <li>Küchenutensilien</li>
-      </ul>
+
+      <div class="bv-amenity-card">
+        <div class="bv-amenity-title">
+          <span class="bv-amenity-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 12V9a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><path d="M3 12h18v4H3z"/><path d="M6 16v2"/><path d="M18 16v2"/>
+            </svg>
+          </span>
+          <h3>Wohnbereich</h3>
+        </div>
+        <ul class="bv-amenity-list">
+          <li>Sitzbereich, Sofa mit Schlaffunktion</li>
+          <li>Arbeitsplatz</li>
+          <li>Kaminofen mit Sichtfeuer (nur im Winter)</li>
+          <li>Loungesessel, Sitz- und Liegefuton</li>
+          <li>Beistelltisch / Ablagetisch</li>
+        </ul>
+      </div>
+
+      <div class="bv-amenity-card">
+        <div class="bv-amenity-title">
+          <span class="bv-amenity-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12h18"/><path d="M5 12V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/><path d="M4 12v5"/><path d="M20 12v5"/><path d="M8 9h8"/>
+            </svg>
+          </span>
+          <h3>Schlafen</h3>
+        </div>
+        <ul class="bv-amenity-list">
+          <li>Kingsize-Doppelbett 180 × 200 cm mit zwei Einzelmatratzen</li>
+          <li>2 Einzelbetten je 80 × 200 cm</li>
+          <li>Bettwäsche</li>
+          <li>Offene Garderobe mit Kleiderstange</li>
+        </ul>
+      </div>
+
+      <div class="bv-amenity-card">
+        <div class="bv-amenity-title">
+          <span class="bv-amenity-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 4h10"/><path d="M8 4v6a4 4 0 0 0 8 0V4"/><path d="M6 20h12"/><path d="M12 14v6"/>
+            </svg>
+          </span>
+          <h3>Bad</h3>
+        </div>
+        <ul class="bv-amenity-list">
+          <li>Bodengleiche Dusche</li>
+          <li>Rain Shower</li>
+          <li>Waschmaschine</li>
+          <li>Handtücher, Kosmetikspiegel, Föhn</li>
+          <li>WC</li>
+        </ul>
+      </div>
+
+      <div class="bv-amenity-card">
+        <div class="bv-amenity-title">
+          <span class="bv-amenity-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19V9"/><path d="M20 19V9"/><path d="M3 19h18"/><path d="M6 9l2-4h8l2 4"/><path d="M8 13h8"/>
+            </svg>
+          </span>
+          <h3>Terrasse</h3>
+        </div>
+        <ul class="bv-amenity-list">
+          <li>Gartenblick</li>
+          <li>Gartenmöbel</li>
+          <li>Esstisch</li>
+          <li>Morgensonne</li>
+          <li>Sonnengeschützt ab Mittag</li>
+        </ul>
+      </div>
+
+      <div class="bv-amenity-card">
+        <div class="bv-amenity-title">
+          <span class="bv-amenity-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><path d="M12 19h.01"/><path d="M4 4l16 16"/>
+            </svg>
+          </span>
+          <h3>Komfort &amp; Sonstiges</h3>
+        </div>
+        <ul class="bv-amenity-list">
+          <li>Parken vor dem Haus</li>
+          <li>WLAN inklusive</li>
+          <li>Klimaanlage</li>
+          <li>Nichtraucherunterkunft, Rauchmelder</li>
+          <li>Wohnung nur über Treppe zugänglich</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="lage-umgebung">
+    <h2>LAGE &amp; UMGEBUNG</h2>
+    <p>Zwischen der lebendigen Hafenstadt Rijeka und dem eleganten Küstenort Opatija gelegen – im beliebten Sport- und Badegebiet Kantrida.</p>
+
+    <h3>Strände direkt unterhalb der Ferienwohnung</h3>
+    <div class="gallery">
+      <img src="images/umgebung1.jpg" alt="Umgebung 1">
+      <img src="images/umgebung2.jpg" alt="Umgebung 2">
+      <img src="images/umgebung3.jpg" alt="Umgebung 3">
     </div>
 
-    <div class="bv-amenity-card">
-      <div class="bv-amenity-title">
-        <span class="bv-amenity-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 12V9a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><path d="M3 12h18v4H3z"/><path d="M6 16v2"/><path d="M18 16v2"/>
-          </svg>
-        </span>
-        <h3>Wohnbereich</h3>
-      </div>
-      <ul class="bv-amenity-list">
-        <li>Sitzbereich, Sofa mit Schlaffunktion</li>
-        <li>Arbeitsplatz</li>
-        <li>Kaminofen mit Sichtfeuer (nur im Winter)</li>
-        <li>Loungesessel, Sitz- und Liegefuton</li>
-        <li>Beistelltisch / Ablagetisch</li>
-      </ul>
+    <h3>Rijeka</h3>
+    <div class="gallery">
+      <img src="images/umgebung4.jpg" alt="Umgebung 4">
+      <img src="images/umgebung5.jpg" alt="Umgebung 5">
+      <img src="images/umgebung6.jpg" alt="Umgebung 6">
     </div>
 
-    <div class="bv-amenity-card">
-      <div class="bv-amenity-title">
-        <span class="bv-amenity-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 12h18"/><path d="M5 12V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/><path d="M4 12v5"/><path d="M20 12v5"/><path d="M8 9h8"/>
-          </svg>
-        </span>
-        <h3>Schlafen</h3>
-      </div>
-      <ul class="bv-amenity-list">
-        <li>Kingsize-Doppelbett 180 × 200 cm mit zwei Einzelmatratzen</li>
-        <li>2 Einzelbetten je 80 × 200 cm</li>
-        <li>Bettwäsche</li>
-        <li>Offene Garderobe mit Kleiderstange</li>
-      </ul>
+    <h3>Opatija</h3>
+    <div class="gallery">
+      <img src="images/umgebung7.jpg" alt="Umgebung 7">
+      <img src="images/umgebung8.jpg" alt="Umgebung 8">
+      <img src="images/umgebung9.jpg" alt="Umgebung 9">
     </div>
 
-    <div class="bv-amenity-card">
-      <div class="bv-amenity-title">
-        <span class="bv-amenity-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M7 4h10"/><path d="M8 4v6a4 4 0 0 0 8 0V4"/><path d="M6 20h12"/><path d="M12 14v6"/>
-          </svg>
-        </span>
-        <h3>Bad</h3>
-      </div>
-      <ul class="bv-amenity-list">
-        <li>Bodengleiche Dusche</li>
-        <li>Rain Shower</li>
-        <li>Waschmaschine</li>
-        <li>Handtücher, Kosmetikspiegel, Föhn</li>
-        <li>WC</li>
-      </ul>
+    <div class="map-wrap">
+      <iframe loading="lazy" allowfullscreen src="https://www.google.com/maps?q=Podkoludricu%2019,%20Rijeka&amp;output=embed"></iframe>
     </div>
+  </section>
 
-    <div class="bv-amenity-card">
-      <div class="bv-amenity-title">
-        <span class="bv-amenity-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 19V9"/><path d="M20 19V9"/><path d="M3 19h18"/><path d="M6 9l2-4h8l2 4"/><path d="M8 13h8"/>
-          </svg>
-        </span>
-        <h3>Terrasse</h3>
+  <section class="contact" id="kontakt">
+    <div class="contact-inner">
+      <div>
+        <h2>Aufenthalt anfragen</h2>
+        <p>Schreib uns direkt für freie Termine, Preise und weitere Informationen zur BELLA VISTA.</p>
       </div>
-      <ul class="bv-amenity-list">
-        <li>Gartenblick</li>
-        <li>Gartenmöbel</li>
-        <li>Esstisch</li>
-        <li>Morgensonne</li>
-        <li>Sonnengeschützt ab Mittag</li>
-      </ul>
-    </div>
-
-    <div class="bv-amenity-card">
-      <div class="bv-amenity-title">
-        <span class="bv-amenity-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><path d="M12 19h.01"/><path d="M4 4l16 16"/>
-          </svg>
-        </span>
-        <h3>Komfort & Sonstiges</h3>
+      <div>
+        <p><strong>Preis:</strong> nach Anfrage</p>
+        <p><strong>E-Mail:</strong> <a href="mailto:bella.vista.rijeka@gmx.de">bella.vista.rijeka@gmx.de</a></p>
       </div>
-      <ul class="bv-amenity-list">
-        <li>Parken vor dem Haus</li>
-        <li>WLAN inklusive</li>
-        <li>Klimaanlage</li>
-        <li>Nichtraucherunterkunft, Rauchmelder</li>
-        <li>Wohnung nur über Treppe zugänglich</li>
-      </ul>
     </div>
+  </section>
 
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <span class="lightbox-close">×</span>
+    <img id="lightbox-img" alt="Vergrößertes Bild">
+    <div class="lightbox-arrow lightbox-prev">‹</div>
+    <div class="lightbox-arrow lightbox-next">›</div>
   </div>
-</section>
-<section class="section" id="lage&umgebung">
 
-  <h2 class="section-title">LAGE & UMGEBUNG</h2>
+  <script>
+    const galleryImages = Array.from(document.querySelectorAll('.gallery img'));
+    const imageSources = galleryImages.map(img => img.src);
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    let current = 0;
+    let startX = 0;
 
-  <p style="max-width:900px; margin:0; text-align:left; line-height:1.8; color:#555; font-size:18px;">
-    Zwischen der lebendigen Hafenstadt Rijeka und dem eleganten Küstenort Opatija gelegen –
-    im beliebten Sport- und Badegebiet Kantrida.
-  </p>
+    function openImg(src) {
+      current = imageSources.indexOf(src);
+      lightbox.style.display = 'flex';
+      lightbox.setAttribute('aria-hidden', 'false');
+      lightboxImg.src = src;
+    }
 
-  <h3 style="margin:40px 0 20px;">
-    Strände direkt unterhalb der Ferienwohnung
-  </h3>
+    function closeImg() {
+      lightbox.style.display = 'none';
+      lightbox.setAttribute('aria-hidden', 'true');
+    }
 
-  <div class="gallery">
-    <img src="images/umgebung1.jpg" alt="Umgebung 1">
-    <img src="images/umgebung2.jpg" alt="Umgebung 2">
-    <img src="images/umgebung3.jpg" alt="Umgebung 3">
-  </div>
+    function show(index) {
+      if (index < 0) index = imageSources.length - 1;
+      if (index >= imageSources.length) index = 0;
+      current = index;
+      lightboxImg.src = imageSources[current];
+    }
 
-  <h3 style="margin:40px 0 20px;">
-    RIJEKA
-  </h3>
+    galleryImages.forEach(img => {
+      img.addEventListener('click', () => openImg(img.src));
+    });
 
-  <div class="gallery">
-    <img src="images/umgebung4.jpg" alt="Umgebung 4">
-    <img src="images/umgebung5.jpg" alt="Umgebung 5">
-    <img src="images/umgebung6.jpg" alt="Umgebung 6">
-  </div>
+    document.querySelector('.lightbox-close').addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeImg();
+    });
 
-  <h3 style="margin:40px 0 20px;">
-    OPATIJA
-  </h3>
+    document.querySelector('.lightbox-prev').addEventListener('click', (e) => {
+      e.stopPropagation();
+      show(current - 1);
+    });
 
-  <div class="gallery">
-    <img src="images/umgebung7.jpg" alt="Umgebung 7">
-    <img src="images/umgebung8.jpg" alt="Umgebung 8">
-    <img src="images/umgebung9.jpg" alt="Umgebung 9">
-  </div>
+    document.querySelector('.lightbox-next').addEventListener('click', (e) => {
+      e.stopPropagation();
+      show(current + 1);
+    });
 
-</section>
+    lightbox.addEventListener('click', closeImg);
 
-<div style="margin-top:25px;">
-<iframe allowfullscreen="" height="400" loading="lazy" src="https://www.google.com/maps?q=Podkoludricu%2019,%20Rijeka&amp;output=embed" style="border:0; border-radius:12px;" width="100%">
-</iframe>
-</div>
-</section>
-<section class="contact" id="kontakt">
-<div class="contact-inner">
-<div>
-<h2>Aufenthalt anfragen</h2>
-<p>Schreib uns direkt für freie Termine, Preise und weitere Informationen zur  BELLA VISTA.</p>
-</div>
-<div>
-<p><strong>Preis:</strong> nach Anfrage</p>
-<p><strong>E-Mail:</strong> <a href="mailto:bella.vista.rijeka@gmx.de">bella.vista.rijeka@gmx.de</a></p>
-</div>
-</div>
-</section>
-<div class="lightbox" id="lightbox"><span>×</span><img id="lightbox-img"/><div class="nav prev">‹</div><div class="nav next">›</div></div><script>
-let images = Array.from(document.querySelectorAll('.gallery img')).map(img=>img.src);
-let current = 0;
-let startX = 0;
+    lightbox.addEventListener('touchstart', (e) => {
+      startX = e.changedTouches[0].clientX;
+    }, { passive: true });
 
-function openImg(src){
-  current = images.indexOf(src);
-  document.getElementById('lightbox').style.display='flex';
-  document.getElementById('lightbox-img').src=src;
-}
-
-function show(index){
-  if(index < 0) index = images.length -1;
-  if(index >= images.length) index = 0;
-  current = index;
-  document.getElementById('lightbox-img').src = images[current];
-}
-
-document.querySelectorAll('.gallery img').forEach(img=>{
-  img.onclick = function(){ openImg(this.src); }
-});
-
-document.querySelector('.prev').onclick = function(e){
-  e.stopPropagation();
-  show(current-1);
-};
-
-document.querySelector('.next').onclick = function(e){
-  e.stopPropagation();
-  show(current+1);
-};
-
-document.getElementById('lightbox').onclick = function(){
-  this.style.display='none';
-};
-
-document.getElementById('lightbox').addEventListener('touchstart', e=>{
-  startX = e.changedTouches[0].clientX;
-});
-
-document.getElementById('lightbox').addEventListener('touchend', e=>{
-  let endX = e.changedTouches[0].clientX;
-  if(endX - startX > 50) show(current-1);
-  if(startX - endX > 50) show(current+1);
-});
-</script></body>
+    lightbox.addEventListener('touchend', (e) => {
+      const endX = e.changedTouches[0].clientX;
+      if (endX - startX > 50) show(current - 1);
+      if (startX - endX > 50) show(current + 1);
+    }, { passive: true });
+  </script>
+</body>
 </html>
