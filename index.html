@@ -988,69 +988,37 @@
     }, { passive: true });
 
 
-    /* Aktiver Menüpunkt beim Scrollen und Antippen */
-    const navLinks = Array.from(document.querySelectorAll('.links a'));
-    const navSections = navLinks
-      .map(link => {
-        const id = link.getAttribute('href').replace('#', '');
-        return document.getElementById(id);
-      })
-      .filter(Boolean);
-
-    function setActiveNav(id) {
-      navLinks.forEach(link => {
-        const linkId = link.getAttribute('href').replace('#', '');
-        link.classList.toggle('active', linkId === id);
-      });
-    }
-
-    function updateActiveNav() {
-      let currentId = navSections[0] ? navSections[0].id : null;
-      const triggerLine = window.innerHeight * 0.38;
-
-      navSections.forEach(section => {
-        const rect = section.getBoundingClientRect();
-        if (rect.top <= triggerLine) {
-          currentId = section.id;
-        }
-      });
-
-      if (currentId) setActiveNav(currentId);
-    }
-
-    navLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        const id = link.getAttribute('href').replace('#', '');
-        setActiveNav(id);
-      });
-    });
-
-    window.addEventListener('scroll', updateActiveNav, { passive: true });
-    window.addEventListener('resize', updateActiveNav);
-    updateActiveNav();
 
   </script>
 
 
+
+
+
   <script>
-    /* NAV-AKTIV-V2 – funktioniert beim Antippen UND beim Scrollen */
+    /* NAV-AKTIV-V3 – stabile Menü-Markierung
+       Wichtig: Beim Antippen bleibt der gewählte Punkt aktiv und wird nicht
+       während des sanften Scrollens sofort wieder auf "Die Wohnung" zurückgesetzt. */
     (function () {
-      const links = Array.from(document.querySelectorAll('.links a[href^="#"]'));
-      const sections = links
+      const navLinks = Array.from(document.querySelectorAll('.links a[href^="#"]'));
+      const sections = navLinks
         .map(link => document.getElementById(link.getAttribute('href').slice(1)))
         .filter(Boolean);
 
-      if (!links.length || !sections.length) return;
+      if (!navLinks.length || !sections.length) return;
+
+      let lockedUntil = 0;
+      let lastManualId = null;
 
       function setActive(id) {
-        links.forEach(link => {
+        navLinks.forEach(link => {
           const linkId = link.getAttribute('href').slice(1);
-          const isActive = linkId === id;
+          const active = linkId === id;
 
-          link.classList.toggle('active', isActive);
-          link.classList.toggle('nav-current', isActive);
+          link.classList.toggle('active', active);
+          link.classList.toggle('nav-current', active);
 
-          if (isActive) {
+          if (active) {
             link.setAttribute('aria-current', 'page');
           } else {
             link.removeAttribute('aria-current');
@@ -1058,67 +1026,94 @@
         });
       }
 
-      function getCurrentSectionId() {
-        const marker = window.scrollY + window.innerHeight * 0.34;
-        let currentId = sections[0].id;
+      function headerOffset() {
+        const nav = document.querySelector('.nav');
+        const navHeight = nav ? nav.getBoundingClientRect().height : 0;
+        return Math.ceil(navHeight + 18);
+      }
 
-        sections.forEach(section => {
-          if (section.offsetTop <= marker) {
-            currentId = section.id;
-          }
+      function scrollToSection(id) {
+        const target = document.getElementById(id);
+        if (!target) return;
+
+        const top = target.getBoundingClientRect().top + window.scrollY - headerOffset();
+        window.scrollTo({
+          top: Math.max(0, top),
+          behavior: 'smooth'
         });
-
-        return currentId;
       }
 
-      function updateFromScroll() {
-        setActive(getCurrentSectionId());
+      function currentSectionByScroll() {
+        const marker = window.scrollY + headerOffset() + 80;
+        let current = sections[0].id;
+
+        for (const section of sections) {
+          if (section.offsetTop <= marker) {
+            current = section.id;
+          }
+        }
+
+        /* Am Seitenende immer Kontakt aktivieren, falls Kontakt sichtbar ist. */
+        if ((window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 12)) {
+          const contact = document.getElementById('kontakt');
+          if (contact) current = 'kontakt';
+        }
+
+        return current;
       }
 
-      links.forEach(link => {
+      navLinks.forEach(link => {
         link.addEventListener('click', function (event) {
           const id = this.getAttribute('href').slice(1);
-          const target = document.getElementById(id);
-
-          if (!target) return;
+          if (!document.getElementById(id)) return;
 
           event.preventDefault();
+
+          lastManualId = id;
+          lockedUntil = Date.now() + 1800;
           setActive(id);
-
-          const offset = window.innerWidth <= 760 ? 130 : 80;
-          const top = target.getBoundingClientRect().top + window.scrollY - offset;
-
-          window.scrollTo({
-            top: Math.max(0, top),
-            behavior: 'smooth'
-          });
-
+          scrollToSection(id);
           history.replaceState(null, '', '#' + id);
+
+          window.setTimeout(() => {
+            setActive(lastManualId || id);
+          }, 450);
         });
       });
 
       let ticking = false;
       window.addEventListener('scroll', function () {
+        if (Date.now() < lockedUntil) return;
+
         if (!ticking) {
           window.requestAnimationFrame(function () {
-            updateFromScroll();
+            setActive(currentSectionByScroll());
             ticking = false;
           });
           ticking = true;
         }
       }, { passive: true });
 
-      window.addEventListener('resize', updateFromScroll);
-      window.addEventListener('hashchange', function () {
-        const id = location.hash.replace('#', '');
-        if (document.getElementById(id)) setActive(id);
+      window.addEventListener('resize', function () {
+        if (Date.now() >= lockedUntil) {
+          setActive(currentSectionByScroll());
+        }
       });
 
-      const startId = location.hash.replace('#', '');
-      if (document.getElementById(startId)) {
-        setActive(startId);
+      window.addEventListener('hashchange', function () {
+        const id = location.hash.replace('#', '');
+        if (document.getElementById(id)) {
+          lockedUntil = Date.now() + 1200;
+          lastManualId = id;
+          setActive(id);
+        }
+      });
+
+      const startHash = location.hash.replace('#', '');
+      if (document.getElementById(startHash)) {
+        setActive(startHash);
       } else {
-        updateFromScroll();
+        setActive(currentSectionByScroll());
       }
     })();
   </script>
