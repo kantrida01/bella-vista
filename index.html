@@ -1039,6 +1039,290 @@ h3 {
   }
 }
 </style>
+
+<style>
+/* =========================================================
+   BELLA VISTA – FINALE HANDY-OPTIMIERUNG
+   Eingefügt am Ende des Head-Bereichs, damit alte Handy-Regeln
+   zuverlässig überschrieben werden.
+   ========================================================= */
+
+/* Keine künstliche Desktop-Breite auf dem Handy */
+@media (max-width: 760px) {
+  html,
+  body {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
+  body {
+    padding-bottom: 82px !important;
+  }
+
+  img,
+  iframe,
+  section,
+  header,
+  main,
+  .section,
+  .bv-amenities,
+  .contact,
+  .luxury-facts,
+  .gallery,
+  .room-gallery {
+    max-width: 100% !important;
+  }
+}
+
+/* Hero / Startbild auf Handy */
+@media (max-width: 760px) {
+  .hero {
+    min-height: 62vh !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+  }
+
+  .hero > .nav {
+    position: absolute !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 14px !important;
+    height: auto !important;
+    padding: 18px 6vw !important;
+    color: white !important;
+  }
+
+  .hero > .nav .logo-circle {
+    width: 58px !important;
+    height: 58px !important;
+    font-size: 28px !important;
+    margin-bottom: 6px !important;
+  }
+
+  .hero > .nav .logo {
+    font-size: 12px !important;
+    letter-spacing: 2px !important;
+  }
+
+  .hero > .nav .logo small {
+    font-size: 8px !important;
+    letter-spacing: 3px !important;
+  }
+
+  .hero > .nav .links {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    gap: 8px 12px !important;
+    font-size: 10px !important;
+    letter-spacing: 1px !important;
+    line-height: 1.4 !important;
+  }
+
+  .hero > .nav .links a {
+    color: white !important;
+    white-space: nowrap !important;
+    padding-bottom: 3px !important;
+    text-decoration: none !important;
+  }
+
+  .hero > .nav .links a:first-child {
+    color: var(--gold) !important;
+    border-bottom: 1px solid var(--gold) !important;
+  }
+
+  .hero-content {
+    padding: 185px 6vw 55px !important;
+    transform: none !important;
+    max-width: 100% !important;
+  }
+
+  .kicker {
+    font-size: 12px !important;
+    letter-spacing: 4px !important;
+    margin-bottom: 14px !important;
+  }
+
+  .gold-line {
+    width: 70px !important;
+    margin-bottom: 0 !important;
+  }
+}
+
+/* Fakten unter dem Startbild */
+@media (max-width: 760px) {
+  .luxury-facts {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .luxury-fact {
+    padding: 22px 12px !important;
+  }
+
+  .luxury-fact span {
+    font-size: 21px !important;
+  }
+
+  .luxury-fact small {
+    font-size: 11px !important;
+    line-height: 1.25 !important;
+  }
+}
+
+@media (max-width: 430px) {
+  .luxury-facts {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Abstände und Schriftgrößen auf Handy */
+@media (max-width: 760px) {
+  .section,
+  .bv-amenities {
+    padding: 48px 6vw !important;
+  }
+
+  .section h2,
+  .bv-amenities h2,
+  #wohnung h2,
+  #lage\&umgebung h2 {
+    font-size: 24px !important;
+    line-height: 1.2 !important;
+    margin-bottom: 18px !important;
+  }
+
+  h3 {
+    margin: 32px 0 14px !important;
+    font-size: 13px !important;
+    letter-spacing: 1.5px !important;
+  }
+
+  .section p,
+  .bv-amenities-lead {
+    font-size: 16px !important;
+    line-height: 1.65 !important;
+  }
+}
+
+/* Bildergalerien: Handy einspaltig, groß und ruhig */
+@media (max-width: 760px) {
+  .gallery,
+  .room-gallery {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+    margin-top: 18px !important;
+  }
+
+  .gallery img,
+  .room-gallery img,
+  .room-gallery img:first-child,
+  .bad-gallery img,
+  .bad-gallery img:first-child,
+  .bad-gallery img:nth-child(2) {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 16 / 10 !important;
+    object-fit: cover !important;
+    grid-column: auto !important;
+    border-radius: 12px !important;
+  }
+
+  .gallery img:hover,
+  .room-gallery img:hover {
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
+/* Ausstattung: Handy sauber einspaltig */
+@media (max-width: 760px) {
+  .bv-amenities-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
+  .bv-amenity-card {
+    padding: 17px 16px !important;
+    border-radius: 14px !important;
+  }
+
+  .bv-amenity-list li {
+    font-size: 14.5px !important;
+  }
+}
+
+/* Kontaktbereich und Karte */
+@media (max-width: 760px) {
+  .contact {
+    padding: 52px 6vw 92px !important;
+  }
+
+  .contact-inner {
+    grid-template-columns: 1fr !important;
+    gap: 22px !important;
+  }
+
+  .contact h2 {
+    font-size: 30px !important;
+    line-height: 1.15 !important;
+  }
+
+  .contact p {
+    font-size: 15.5px !important;
+  }
+
+  iframe {
+    height: 300px !important;
+    border-radius: 12px !important;
+  }
+}
+
+/* Sticky Kontaktleiste auf Handy nicht zu groß */
+@media (max-width: 760px) {
+  .sticky-contact {
+    left: 10px !important;
+    right: 10px !important;
+    bottom: 10px !important;
+    transform: none !important;
+    justify-content: center !important;
+  }
+
+  .sticky-contact a {
+    flex: 1 !important;
+    text-align: center !important;
+    padding: 11px 8px !important;
+    font-size: 13px !important;
+  }
+}
+
+/* Lightbox auf Handy besser bedienbar, ohne das normale Menü zu beeinflussen */
+@media (max-width: 760px) {
+  .lightbox img {
+    max-width: 94% !important;
+    max-height: 78% !important;
+  }
+
+  .lightbox span {
+    top: 14px !important;
+    right: 18px !important;
+    font-size: 34px !important;
+  }
+
+  .lightbox .prev {
+    left: 8px !important;
+  }
+
+  .lightbox .next {
+    right: 8px !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <header class="hero" id="start">
@@ -1327,6 +1611,12 @@ document.querySelector('.next').onclick = function(e){
 document.getElementById('lightbox').onclick = function(){
   this.style.display='none';
 };
+
+let startX = 0;
+
+document.getElementById('lightbox').addEventListener('touchstart', e=>{
+  startX = e.changedTouches[0].clientX;
+});
 
 document.getElementById('lightbox').addEventListener('touchend', e=>{
   let endX = e.changedTouches[0].clientX;
