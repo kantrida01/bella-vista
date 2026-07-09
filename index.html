@@ -687,6 +687,61 @@
     }
   </style>
 
+  <style>
+    /* BACK TO TOP */
+    .back-to-top {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      width: 54px;
+      height: 54px;
+      border: 0;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gold);
+      color: white;
+      box-shadow: 0 14px 30px rgba(15,32,53,.22);
+      cursor: pointer;
+      z-index: 9998;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity .25s ease, transform .25s ease, visibility .25s ease, background .25s ease;
+    }
+
+    .back-to-top:hover {
+      background: #b88f49;
+      transform: translateY(0) scale(1.04);
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .back-to-top svg {
+      width: 24px;
+      height: 24px;
+      stroke: currentColor;
+      stroke-width: 2.4;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    @media (max-width: 760px) {
+      .back-to-top {
+        right: 16px;
+        bottom: 16px;
+        width: 48px;
+        height: 48px;
+      }
+    }
+  </style>
+
 </head>
 
 <body>
@@ -1115,6 +1170,39 @@
       } else {
         setActive(currentSectionByScroll());
       }
+    })();
+  </script>
+
+
+  <button class="back-to-top" id="backToTop" aria-label="Nach oben scrollen" title="Nach oben">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 19V5"></path>
+      <path d="M5 12l7-7 7 7"></path>
+    </svg>
+  </button>
+
+
+
+  <script>
+    (function () {
+      const backToTop = document.getElementById('backToTop');
+      if (!backToTop) return;
+
+      function toggleBackToTop() {
+        if (window.scrollY > 320) {
+          backToTop.classList.add('show');
+        } else {
+          backToTop.classList.remove('show');
+        }
+      }
+
+      backToTop.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      window.addEventListener('scroll', toggleBackToTop, { passive: true });
+      window.addEventListener('load', toggleBackToTop);
+      toggleBackToTop();
     })();
   </script>
 
