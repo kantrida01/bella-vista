@@ -43,3 +43,16 @@ shutil.copytree(root,out/root,dirs_exist_ok=True)
 for p in Path(".").iterdir():
     if p.is_file() and p.name!="index.html" and p.suffix.lower() in {".css",".js",".png",".jpg",".jpeg",".svg",".ico",".pdf",".woff",".woff2"}: shutil.copy2(p,out/p.name)
 for k,items in files.items(): print(k,len(items))
+
+
+# Embed the current text overrides into the published page, not the source.
+import json
+overrides = json.loads(Path("text_overrides.json").read_text(encoding="utf-8"))
+if not isinstance(overrides, dict) or not all(isinstance(k, str) and isinstance(v, str) for k, v in overrides.items()):
+    raise ValueError("Textkorrekturen müssen ein JSON-Objekt mit Textwerten sein")
+safe_json = json.dumps(overrides, ensure_ascii=True).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+marker = "</body>"
+if built.count(marker) != 1:
+    raise ValueError("Seitenende nicht eindeutig")
+editor = '<script type="application/json" id="site-text-overrides">' + safe_json + '</script>\n<script src="site-editor.js"></script>\n'
+(out/"index.html").write_text(built.replace(marker, editor + marker), encoding="utf-8")
