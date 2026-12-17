@@ -56,3 +56,7 @@ if built.count(marker) != 1:
     raise ValueError("Seitenende nicht eindeutig")
 editor = '<script type="application/json" id="site-text-overrides">' + safe_json + '</script>\n<script src="site-editor.js"></script>\n'
 (out/"index.html").write_text(built.replace(marker, editor + marker), encoding="utf-8")
+
+# Legal pages are standalone HTML documents.
+for name in ("impressum.html", "datenschutz.html"):
+    shutil.copy2(Path(name), out/name)
